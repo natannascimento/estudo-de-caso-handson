@@ -1,0 +1,81 @@
+CRONOGRAMA (44h semanais – cerca de 8h/ dia útil)
+====================
+Você tem 10 dias úteis → ~80h totais.
+O projeto cabe tranquilo se dividirmos assim:
+
+DIA 1 (8h) – Preparação
+• Validar acesso ao ambiente AWS - feito
+• Verificar repositórios internos - verificar
+• Criar seu espaço de trabalho (Git, pastas, templates)
+• Ler requisitos e destacar partes-chave - feito
+• Criar mapa geral mental do projeto - feito
+
+Resultado: tudo organizado e claro na cabeça.
+
+DIA 2 (8h) – Governança e custos (parte 1)
+• Desenhar duas propostas de hierarquia AWS
+• Mapear como rastrear custos por BU/departamento
+• Definir padrões de tags
+
+Resultado: duas opções sólidas.
+
+DIA 3 (8h) – Governança e custos (parte 2)
+• Plano do novo projeto
+• Nomeação de VMs
+• Tamanho das VMs
+• Regras de conformidade (Config Rules)
+• Escolher solução recomendada
+• Relacionar com os pilares Well-Architected
+
+Resultado: governança completa e justificada.
+
+DIA 4 (8h) – Design técnico
+• Diagramas (UI, API, DB, ECS, Gateway, SNS)
+• Decisão React/Angular
+• Decisão Java/Python
+• Estrutura do banco RDS
+• Autenticação (Cognito recomendado)
+• Fluxo do app
+Resultado: blueprint pronto.
+
+DIA 5 (8h) – Front-end (parte 1)
+• Criar projeto React/Angular
+• Criar telas: login, lista de produtos, detalhes
+Resultado: UI base funcionando com mock.
+
+DIA 6 (8h) – Front-end (parte 2)
+• Criar tela de novo produto
+• Integrar API mock
+• Deploy S3 + CloudFront
+Resultado: SPA pública funcionando.
+
+DIA 7 (8h) – Backend/microsserviços (parte 1)
+• Criar API produtos
+• Endpoints CRUD
+• Conectar no RDS
+Resultado: API rodando localmente.
+
+DIA 8 (8h) – Backend/microsserviços (parte 2)
+• Dockerfile
+• Push para ECR
+• ECS Fargate
+• API Gateway
+• Integração front → API
+Resultado: App fullstack online.
+
+DIA 9 (8h) – Notificações, automações e compliance
+• SNS + Lambda para e-mail
+• CloudTrail
+• Config Rules (nome/size VM)
+• Backups e procedimentos
+• SSO
+Resultado: solução completa com governança.
+
+DIA 10 (8h) – Testes, documentação e entrega
+• Testes ponta a ponta
+• Ajustes finais
+• Documento de decisões
+• Comparação de serviços
+• WAF explicação
+• Checklist final
+Resultado: pronto para enviar

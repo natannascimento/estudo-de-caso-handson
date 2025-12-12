@@ -1,0 +1,93 @@
+Claro, Natan — aqui vai um resumo limpo, direto e ultra‑objetivo, perfeito para você colar em outro chat e continuar de onde paramos sem perder contexto.
+
+Use esse texto como “contexto inicial” no novo chat.
+
+📌 STATUS DO FRONTEND (Angular 19 + Cognito + Amplify v6)
+1. Estrutura do Angular
+
+Projeto criado com Angular 19 (standalone).
+Pastas organizadas:
+features/login
+features/products
+core/auth
+core/interceptors
+environments/
+2. Telas Implementadas
+
+✔ Login (Angular Material + Reactive Forms)
+✔ Reset Password (primeiro acesso / senha temporária)
+✔ Forgot Password (fluxo com código enviado por e-mail)
+✔ Confirm Reset (confirmar código + nova senha)
+✔ Product List (mock)
+✔ Product Details (mock)
+3. Serviços
+
+✔ AuthService criado e revisado para Amplify Auth v6
+✔ ProductService mock feito
+❌ ProductService HTTP (ainda falta, aguardando API)
+4. Amplify / Cognito
+
+✔ Amplify v6 configurado corretamente (sem região; usando loginWith)
+✔ Login funcionando (inclusive troca de senha obrigatória)
+✔ Reset Password via código funcionando
+✔ Ajustes implementados para tratar:
+senha temporária (require new password)
+fluxo forgot-password
+erros SRP / BadRequest após reset do admin
+✔ AuthService atualizado para capturar BadRequest (400)
+✔ Login redireciona corretamente para cada fluxo
+5. Interceptor HTTP
+
+✔ Interceptor standalone criado
+✔ Token JWT é enviado SOMENTE para o backend
+✔ Integração com Amplify v6 ajustada para evitar problemas de tipagem
+6. Environments
+
+✔ environment.ts / environment.prod.ts criados
+✔ Amplify configurado usando userPoolId e userPoolClientId
+❌ apiBaseUrl apontando para API Gateway (falta criar backend)
+7. Rotas
+
+✔ Rotas do login, reset password, forgot password, confirm reset, products configuradas
+❌ AuthGuard ainda não criado
+📌 STATUS DO BACKEND (Java + ECS + API Gateway + RDS)
+Infra AWS já feita:
+
+✔ VPC nova criada (pública e privada)
+✔ NAT Gateway configurado
+✔ SG-backend e SG-database criados corretamente
+✔ RDS PostgreSQL criado na VPC nova
+✔ ECS Cluster criado
+✔ ECR criado com imagem placeholder
+✔ S3 para frontend criado
+✔ SNS topic criado
+✔ CloudWatch Log Group criado
+Infra pendente:
+
+❌ Backend Java (Spring Boot ou outro) ainda não implementado
+❌ Docker/Openshift build para image real
+❌ Atualizar Task Definition com imagem real
+❌ ECS Service precisa ser recriado após backend pronto
+❌ API Gateway precisa ser criado (HTTP API)
+❌ Integração API Gateway → ECS (via ALB ou private link)
+❌ SNS/Lambda integração (opcional dependendo da permissão)
+❌ CloudFront para o Angular (faltando)
+📌 O que já foi corrigido no login e senhas
+✔ Fluxo de troca de senha temporária (CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED)
+✔ Fluxo de esqueci minha senha (reset-password)
+✔ Fluxo de reset pelo admin no console (BadRequest)
+✔ Fluxo de senha inválida
+✔ Fluxo de login normal
+✔ Fluxo de logout
+✔ Sessão limpa antes do login (resolve UserAlreadyAuthenticatedException)
+📌 PRÓXIMOS PASSOS RECOMENDADOS
+Criar AuthGuard (proteger rotas /products).
+Criar layout/header com botão de logout.
+Criar ProductService HTTP real (após API Gateway).
+Criar backend Java (CRUD /products + conexão RDS).
+Fazer deploy da imagem no ECR.
+Recriar o ECS Service com a imagem real.
+Criar API Gateway HTTP API e apontar para ECS.
+Criar CloudFront para servir o Angular.
+Fazer build do Angular e subir no S3.
+Testar fluxo completo UI → Cognito → API Gateway → ECS → RDS.

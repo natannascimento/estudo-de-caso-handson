@@ -1,0 +1,48 @@
+3. MAPA MENTAL (em formato textual)
+Estudo de Caso
+├ Governança
+│ ├ Hierarquia AWS
+│ │ ├ Opção 1: Multi-account + OUs
+│ │ └ Opção 2: Single account + tags
+│ ├ Rastreio de custos
+│ ├ Plano novo projeto
+│ │ ├ Nomeação VM
+│ │ ├ Tipo de VM
+│ │ └ Compliance automático
+│ └ Well-Architected (ligar tudo aqui)
+│
+├ Aplicação Fullstack
+│ ├ UI SPA (React/Angular)
+│ │ ├ Login
+│ │ ├ Listagem
+│ │ ├ Detalhe
+│ │ └ Novo produto
+│ ├ API
+│ │ ├ CRUD produtos
+│ │ ├ Java/Python
+│ │ ├ RDS
+│ │ ├ Docker
+│ │ ├ ECR
+│ │ └ ECS Fargate
+│ ├ Integração
+│ │ ├ API Gateway
+│ │ ├ CloudFront
+│ │ └ S3
+│ └ Notificações
+│ ├ SNS
+│ └ Lambda
+│
+├ Segurança / Governança técnica
+│ ├ IAM
+│ ├ SSO
+│ ├ CloudTrail
+│ ├ Config Rules
+│ └ Backup/recuperação
+│
+└ Entrega
+├ Testes
+├ Documentação
+│ ├ LDD
+│ ├ Comparação de opções
+│ └ Pilares WAF
+└ Submissão

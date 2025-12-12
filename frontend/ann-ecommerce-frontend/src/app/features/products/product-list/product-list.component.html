@@ -1,0 +1,13 @@
+
+<div class="list-container">
+  <h2>Produtos</h2>
+
+  <mat-card *ngFor="let p of products" class="product-item" (click)="viewDetails(p.id)">
+    <mat-card-title>{{ p.name }}</mat-card-title>
+    <mat-card-content>
+      <p>Categoria: {{ p.category }}</p>
+      <p>Preço: R$ {{ p.price }}</p>
+    </mat-card-content>
+  </mat-card>
+
+</div>

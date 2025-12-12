@@ -1,0 +1,32 @@
+
+<mat-card style="max-width: 600px; margin: 24px auto; padding: 24px;">
+  <h2>Novo Produto</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+
+    <mat-form-field appearance="outline" style="width: 100%; margin-top: 16px;">
+      <mat-label>Nome</mat-label>
+      <input matInput formControlName="name">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" style="width: 100%; margin-top: 16px;">
+      <mat-label>Descrição</mat-label>
+      <textarea matInput rows="3" formControlName="description"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" style="width: 100%; margin-top: 16px;">
+      <mat-label>Preço</mat-label>
+      <input type="number" matInput formControlName="price">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" style="width: 100%; margin-top: 16px;">
+      <mat-label>Categoria</mat-label>
+      <input matInput formControlName="category">
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit" style="margin-top: 24px;">
+      Salvar
+    </button>
+
+  </form>
+</mat-card>

@@ -1,0 +1,61 @@
+3. PONTOS CRÍTICOS DO PROJETO (o que realmente conta na nota)
+Aqui é onde muita gente se enrola, então marquei com “CRÍTICO”.
+
+Governança
+CRÍTICO → Propor duas hierarquias possíveis
+CRÍTICO → Recomendar uma e justificar
+CRÍTICO → Rastreio de custos para cada BU + depto
+CRÍTICO → Plano de custos para o novo projeto
+CRÍTICO → Nomeação e tamanho de VMs (compliance automático)
+CRÍTICO → Explicar como detectar não conformidade (AWS Config Rules)
+
+Importante → Relacionar com os pilares Well‑Architected
+Importante → Mostrar minimamente que sabe usar Budgets, Cost Explorer
+
+Fullstack
+UI
+CRÍTICO → SPA Angular funcional
+CRÍTICO → Página de login
+CRÍTICO → Buscar produtos
+CRÍTICO → Ver detalhes
+CRÍTICO → Adicionar produto
+
+Backend
+CRÍTICO → API REST Java
+CRÍTICO → CRUD produto
+CRÍTICO → Integração com RDS (SQL)
+CRÍTICO → Containerização (Docker)
+CRÍTICO → ECS com ECR
+CRÍTICO → API Gateway
+CRÍTICO → Logs CloudWatch
+
+Infra
+CRÍTICO → S3 + CloudFront para a UI
+CRÍTICO → ELB para containers
+CRÍTICO → Auto-scaling configurado
+CRÍTICO → SSO para endpoints sensíveis
+CRÍTICO → CloudFormation para parte da infra
+
+Notificações
+CRÍTICO → SNS enviando e-mail ao admin quando produto é criado
+Importante → Lambda enviando o e-mail
+
+Backup
+CRÍTICO → Plano de backup/recuperação de VM
+
+Auditoria
+CRÍTICO → CloudTrail ativo
+Importante → ECR protegido contra overwrite
+
+Documentação
+CRÍTICO → Documento de decisões (LDD)
+CRÍTICO → Comparação entre serviços considerados
+CRÍTICO → Explicar como usou os pilares Well‑Architected
+CRÍTICO → Checklist de deploy
+Importante → Diagramas claros
+
+Entrega
+CRÍTICO → Demonstração de solução ponta-a-ponta funcionando
+Importante → Organização e clareza do projeto
+
+====================

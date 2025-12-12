@@ -1,0 +1,52 @@
+ESTRUTURA DE PASTAS PROFISSIONAL
+====================
+Vou sugerir uma estrutura usada em times que trabalham com Angular + Java + AWS + IaC.
+
+project-root
+└── docs
+│ ├── requirements
+│ ├── decisions
+│ ├── diagrams
+│ ├── waf
+│ └── cost-governance
+│
+└── frontend
+│ ├── angular-app
+│ └── build
+│
+└── backend
+│ ├── api
+│ │ ├── src
+│ │ │ ├── main
+│ │ │ └── test
+│ │ ├── Dockerfile
+│ │ └── build
+│ └── scripts
+│
+└── infrastructure
+│ ├── cloudformation
+│ ├── ecr
+│ ├── ecs
+│ ├── networking
+│ ├── rds
+│ └── iam
+│
+└── automations
+│ ├── cicd
+│ └── scripts
+│
+└── compliance
+│ ├── config-rules
+│ ├── tagging
+│ └── naming-standards
+│
+└── tests
+│ ├── integration
+│ └── e2e
+│
+└── artifacts
+├── screenshots
+├── exports
+└── submission
+
+====================

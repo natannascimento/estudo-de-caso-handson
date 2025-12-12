@@ -1,0 +1,9 @@
+
+.details-container {
+  max-width: 600px;
+  margin: 40px auto;
+}
+
+mat-card {
+  padding: 20px;
+}

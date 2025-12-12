@@ -1,0 +1,189 @@
+================================
+DESIGN TÉCNICO OFICIAL – E‑COMMERCE ANN TRADERS
+SEÇÃO 1 – Visão Geral da Arquitetura
+• O sistema é uma aplicação de e‑commerce composta por três camadas:
+– Interface do Usuário (SPA Angular)
+– Microsserviço REST em Java
+– Banco de Dados relacional (RDS PostgreSQL)
+• Toda a solução roda na AWS usando componentes gerenciados.
+• A arquitetura suporta escalabilidade automática, alta disponibilidade e práticas de segurança alinhadas ao AWS Well‑Architected Framework.
+
+Fluxo geral:
+Usuário → CloudFront → S3 → Angular SPA → Cognito → API Gateway → ECS (Java) → RDS → SNS/Lambda (notificação)
+
+================================
+SEÇÃO 2 – Componentes AWS Utilizados
+Front-end
+• S3 para hospedagem da SPA
+• CloudFront para distribuição de conteúdo
+• Cognito para autenticação de usuários
+• Route 53 (opcional) para domínio customizado
+
+Back-end
+• API Gateway para expor a API
+• ECS Fargate para rodar o container Java
+• ECR para armazenar a imagem Docker
+• RDS PostgreSQL para persistência de dados
+• SNS para envio de notificação
+• Lambda para envio de e-mail ao administrador
+
+Infraestrutura e Segurança
+• IAM para controle granular de permissões
+• CloudTrail para auditoria
+• CloudWatch para logs e métricas
+• KMS para criptografia de dados em repouso
+• SSO (AWS IAM Identity Center) para acesso administrativo
+• CloudFormation para provisionamento da infraestrutura
+
+================================
+SEÇÃO 3 – Arquitetura Lógica (descrita em texto)
+UI
+• Angular é compilado e enviado ao S3
+• CloudFront serve o conteúdo da SPA globalmente
+• A SPA inicia o fluxo de login com Cognito
+• O usuário obtém um token JWT válido para acessar a API
+
+API
+• A SPA envia o token para o API Gateway
+• O API Gateway valida o token com Cognito
+• Requisições autenticadas são enviadas para o ECS Fargate
+• O microsserviço Java realiza consultas no RDS
+
+Notificação
+• Quando um produto é criado, o microsserviço publica um evento no SNS
+• Uma Lambda recebe esse evento e envia e-mail ao administrador
+
+Auditoria
+• CloudTrail registra ações administrativas
+• CloudWatch armazena logs dos containers ECS
+• Métricas são usadas para escalar o serviço
+
+================================
+SEÇÃO 4 – Arquitetura Física (descrita em texto)
+• Região padrão: us-east-1
+• VPC com duas Availability Zones
+• Subnets públicas (para Load Balancer)
+• Subnets privadas (para ECS e RDS)
+• Security Groups:
+– SG-frontend: permite tráfego HTTPS para CloudFront
+– SG-backend: permite tráfego apenas do API Gateway
+– SG-database: permite tráfego apenas do ECS
+• Internet Gateway para saída da VPC
+• NAT Gateway opcional se o ECS precisar acessar a internet para updates
+
+================================
+SEÇÃO 5 – Fluxo de Dados (ponta a ponta)
+Usuário acessa www.ecommerce.com
+CloudFront entrega a SPA Angular
+Usuário faz login → Cognito retorna token JWT
+SPA chama a API:
+– Authorization: Bearer token
+API Gateway valida o token com Cognito
+API Gateway chama o ECS (Java)
+O microsserviço consulta o banco no RDS
+Se o usuário criar produto:
+– ECS publica mensagem no SNS
+SNS ativa a Lambda → envia e-mail ao administrador
+CloudWatch registra métricas e logs
+ECS faz auto scaling conforme métricas
+================================
+SEÇÃO 6 – Estrutura do Banco de Dados (RDS PostgreSQL)
+Tabela products
+• id (UUID)
+• name (string)
+• description (string)
+• price (numeric)
+• category (string)
+• created_at
+• updated_at
+
+Chaves:
+• id como primary key
+• índices opcionais para category e price
+
+================================
+SEÇÃO 7 – Endpoints da API
+GET /products
+Descrição: lista todos os produtos
+
+GET /products/{id}
+Descrição: busca produto específico
+
+POST /products
+Descrição: cria novo produto
+Ação adicional: publicar evento no SNS
+
+PUT /products/{id} (opcional)
+Descrição: atualiza produto
+
+DELETE /products/{id} (opcional)
+Descrição: remove produto
+
+================================
+SEÇÃO 8 – Escalabilidade e Alta Disponibilidade
+ECS
+• Auto Scaling baseado em CPU ou requisições
+• Mínimo 1 instância, máximo configurável conforme carga
+
+RDS
+• Multi-AZ habilitado
+• Backup automático habilitado
+
+CloudFront
+• CDN global → baixa latência
+
+API Gateway
+• Escala automaticamente
+• Sem necessidade de gerenciar servidores
+
+================================
+SEÇÃO 9 – Segurança
+Identidade e acesso
+• IAM com políticas de menor privilégio
+• SSO para administração
+• Cognito para autenticação de usuários
+
+Criptografia
+• S3: SSE-S3
+• RDS: KMS
+• ECR: KMS
+• CloudFront: HTTPS/TLS 1.2
+• API Gateway: HTTPS obrigatório
+
+Auditoria
+• CloudTrail habilitado
+• Logs no CloudWatch
+
+Rede
+• ECS e RDS em subnets privadas
+• Apenas Load Balancer exposto publicamente
+
+================================
+SEÇÃO 10 – Pilares Well-Architected
+Operational Excellence
+• CloudFormation, logs estruturados, monitoração ativa
+
+Security
+• IAM, SSO, Cognito, VPC privada, KMS, TLS
+
+Reliability
+• Multi-AZ RDS, ECS escalável, arquitetura distribuída
+
+Performance Efficiency
+• CloudFront, Fargate, PostgreSQL otimizado
+
+Cost Optimization
+• Fargate sob demanda
+• Cache opcional
+• Uso eficiente de instâncias RDS pequenas
+
+Sustainability
+• Arquitetura serverless parcial
+• Minimização de infraestrutura fixa
+
+================================
+SEÇÃO 11 – Conclusão
+A arquitetura proposta é escalável, segura, bem documentada e totalmente aderente aos requisitos do estudo de caso.
+Ela utiliza serviços recomendados da AWS, segue práticas do Well‑Architected Framework e garante funcionamento estável e eficiente para o sistema de e‑commerce da ANN Traders.
+
+================================

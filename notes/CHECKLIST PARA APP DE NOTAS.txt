@@ -1,0 +1,58 @@
+2. CHECKLIST PARA APP DE NOTAS
+Preparação
+
+Validar acesso AWS
+Verificar repositórios internos
+Criar ambiente local + Git
+Ler requisitos e marcar pontos críticos
+Governança e custos
+
+Criar duas hierarquias AWS
+Definir tagging strategy
+Definir como rastrear custos
+Criar plano para novo projeto
+Nomeação e dimensionamento de VMs
+Criar compliance com Config Rules
+Escolher solução recomendada
+Relacionar tudo com pilares WAF
+Design técnico
+
+Criar diagramas
+Escolher front (React/Angular)
+Escolher backend (Java/Python)
+Criar modelo de dados RDS
+Definir autenticação
+Definir componentes AWS usados
+Front-end
+
+Criar telas: login, listagem, detalhes
+Criar tela de criação de produto
+Integrar API mock
+Deploy S3 + CloudFront
+Backend
+
+Criar API produtos
+CRUD completo
+Conectar ao RDS
+Dockerfile
+Push ECR
+Criar ECS Fargate
+Integrar API Gateway
+Infra/compliance/notificação
+
+Configurar SNS + Lambda
+CloudTrail
+Backup e recuperação
+SSO
+Config Rules
+ELB e Auto Scaling
+Logging no CloudWatch
+Testes e documentação
+
+Teste ponta a ponta
+Ajustes finais
+Criar LDD
+Criar comparações
+Criar explicação WAF
+Checklist final
+Enviar

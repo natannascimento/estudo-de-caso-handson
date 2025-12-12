@@ -1,0 +1,23 @@
+
+<div class="container">
+  <h2>Confirmar código de redefinição</h2>
+  <p>Email: {{ email }}</p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+
+    <mat-form-field appearance="outline">
+      <mat-label>Código recebido</mat-label>
+      <input matInput formControlName="code">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nova senha</mat-label>
+      <input matInput type="password" formControlName="newPassword">
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit">
+      Redefinir senha
+    </button>
+
+  </form>
+</div>

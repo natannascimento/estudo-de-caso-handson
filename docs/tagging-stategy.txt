@@ -1,0 +1,90 @@
+TAGGING STRATEGY – MODELO PROFISSIONAL
+Tagging Strategy – ANN Traders
+Objetivo
+Criar um padrão único e consistente para identificar recursos AWS por unidade de negócio, departamento, ambiente, dono e projeto.
+As tags serão usadas para:
+• Rastreamento de custos
+• Governança
+• Automação e auditoria
+• Compliance do novo projeto
+• Pesquisa rápida e organização no console
+
+Tags Obrigatórias (Core)
+BusinessUnit
+Exemplo: “Vestuário”, “Esportes”
+Uso: rastrear custo por unidade de negócio
+Ponto crítico: exigida pelos gestores financeiros
+
+Department
+Exemplo: “Marketing”, “Produtos”, “Vendas”
+Uso: detalhar custos dentro da BU
+Ponto crítico: ligada ao Cost Explorer
+
+Project
+Exemplo: “FeedbackApp”, “EcommerceRevamp”
+Uso: identificar recursos criados pelo novo projeto
+Ponto crítico: usada para budgets e compliance
+
+Environment
+Valores: “Dev”, “Test”, “Prod”
+Uso: governança e pipelines
+Ponto crítico: recomendado pelo Well-Architected
+
+Owner
+Exemplo: “jose.silva”, “ana.souza”
+Uso: aponta o responsável direto
+Ponto crítico: útil para identificar recursos órfãos
+
+Application
+Exemplo: “portal-produtos”, “frontend”, “catalog-api”
+Uso: rastrear custos por componente da solução
+Ponto crítico: ajuda a medir ROI por aplicação
+
+Tags Recomendadas (opcionais)
+CostCenter
+Exemplo: “CC-6532”
+Uso: integração com contabilidade
+
+Compliance
+Exemplo: “Regulated”, “NonRegulated”
+Uso: identificar se o recurso tem regras específicas
+
+BackupPolicy
+Exemplo: “Daily”, “Weekly”, “None”
+Uso: automação de backup
+
+SecurityLevel
+Exemplo: “Low”, “Medium”, “High”
+Uso: auditoria
+
+Padrão de Nome das Tags
+• Todas as tags iniciam com letra maiúscula
+• Valores sem espaços quando possível
+• Evitar caracteres especiais
+• Case-sensitive
+
+Exemplo de Tagging Aplicado
+Exemplo 1 – VM de Teste
+BusinessUnit=Esportes
+Department=Produtos
+Project=FeedbackApp
+Environment=Test
+Owner=joao.santos
+Application=catalog-api
+BackupPolicy=Daily
+
+Exemplo 2 – Container ECS de Produção
+BusinessUnit=Vestuário
+Department=Vendas
+Project=EcommerceRevamp
+Environment=Prod
+Owner=ana.souza
+Application=frontend
+SecurityLevel=High
+
+Regras Gerais
+• Toda VM criada para o novo projeto deve ter o prefixo do projeto no nome
+Ex: feedbackapp-web-01
+• Todos os recursos devem ter tags obrigatórias no momento da criação
+• Recursos sem tag obrigatória devem ser sinalizados via AWS Config (quando você tiver acesso)
+• Budgets usarão as tags “BusinessUnit” e “Project”
