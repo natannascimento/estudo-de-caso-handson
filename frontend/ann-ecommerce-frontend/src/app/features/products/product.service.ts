@@ -4,12 +4,10 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 import { Product } from './product.model';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable({ providedIn: 'root' })
 export class ProductService {
   private http = inject(HttpClient);
-  private api = environment.apiBaseUrl || ''; // temporário até API real
+  private api = environment.apiBaseUrl;
 
   getProducts() {
     return this.http.get<Product[]>(`${this.api}/products`);

@@ -1,0 +1,7 @@
+<div *ngIf="loading">Carregando...</div>
+<div *ngIf="!loading && product">
+  <mat-card style="max-width: 600px; margin: 24px auto; padding: 24px;">
+    <h2>Editar Produto</h2>
+    <app-product-form [product]="product" submitLabel="Atualizar" (save)="onSave($event)" (cancel)="onCancel()"></app-product-form>
+  </mat-card>
+</div>

@@ -7,6 +7,7 @@ import { ForgotPasswordComponent } from './features/login/forgot-password/forgot
 import { ConfirmResetComponent } from './features/login/confirm-reset/confirm-reset.component';
 
 import { AddProductComponent } from './features/products/add-product/add-product.component';
+import { ProductEditComponent } from './features/products/product-edit/product-edit.component';
 import { AuthGuard } from './Core/guards/auth.guard';
 
 export const routes: Routes = [
@@ -18,6 +19,11 @@ export const routes: Routes = [
   {
     path: 'products/add',
     component: AddProductComponent,
+    canActivate: [AuthGuard],
+  },
+  {
+    path: 'products/edit/:id',
+    component: ProductEditComponent,
     canActivate: [AuthGuard],
   },
   {

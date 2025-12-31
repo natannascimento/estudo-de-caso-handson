@@ -2,12 +2,25 @@
 <div class="list-container">
   <h2>Produtos</h2>
 
-  <mat-card *ngFor="let p of products" class="product-item" (click)="viewDetails(p.id)">
-    <mat-card-title>{{ p.name }}</mat-card-title>
-    <mat-card-content>
-      <p>Categoria: {{ p.category }}</p>
-      <p>Preço: R$ {{ p.price }}</p>
-    </mat-card-content>
+  <mat-card *ngFor="let p of products" class="product-item">
+    <div class="product-row">
+      <div class="product-main" (click)="viewDetails(p.id)">
+        <mat-card-title>{{ p.name }}</mat-card-title>
+        <mat-card-content>
+          <p>Categoria: {{ p.category }}</p>
+          <p>Preço: R$ {{ p.price }}</p>
+        </mat-card-content>
+      </div>
+
+      <div class="product-actions">
+        <button mat-icon-button color="primary" (click)="editProduct(p, $event)" title="Editar">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="deleteProduct(p, $event)" title="Excluir">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    </div>
   </mat-card>
 
 </div>
