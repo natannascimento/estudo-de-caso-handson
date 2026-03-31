@@ -205,5 +205,3 @@ cd backend
 ## Licença
 
 Definir licença oficial do projeto (ex.: MIT, Apache-2.0) antes de publicação pública.
-
-> Nota: este arquivo existe em minúsculo (`readme.md`) para compatibilidade com ambientes/correções solicitadas.
